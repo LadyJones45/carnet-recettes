@@ -1,9 +1,9 @@
-const CACHE_NAME = "carnet-recettes-v2";
+const CACHE_NAME = "carnet-recettes-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icon-maskable-512.png"
+  "./icon.svg"
 ];
 
 self.addEventListener("install", (event) => {
