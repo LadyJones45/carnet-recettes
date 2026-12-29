@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Recettes">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-maskable-512.png">
   <style>
     :root {
       --bg: #F5F1EB;
@@ -57,6 +57,7 @@
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       background: transparent;
+      color: var(--text);
       cursor: pointer;
       font-weight: 600;
     }
@@ -70,14 +71,33 @@
     .btn {
       padding: 8px 12px; border-radius: var(--radius-sm);
       border: 1px solid var(--border); background: var(--bg);
-      cursor: pointer; font-weight: 600;
+      color: var(--text); cursor: pointer; font-weight: 600;
     }
+    .btn:hover { border-color: var(--accent); }
     .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    label.item { display: flex; gap: 10px; padding: 8px 0; cursor: pointer; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .field, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    label.item { display: flex; gap: 10px; padding: 8px 0; cursor: pointer; align-items: flex-start; }
     .done { text-decoration: line-through; color: var(--text-muted); }
     @media (max-width: 768px) {
       .app { flex-direction: column; }
       .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      .main { padding: 16px; }
     }
   </style>
 </head>
@@ -91,7 +111,7 @@
       <div id="nav"></div>
       <button class="btn btn-primary" id="addBtn">+ Nouvelle recette</button>
       <div>
-        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">THÈMES</div>
+        <div class="field-label">THÈMES</div>
         <div class="swatches" id="swatches"></div>
       </div>
       <div class="row">
@@ -115,14 +135,208 @@
       { name: "Eucalyptus & Olive", bg: "#F0F3EC", accent: "#5D6E3E" }
     ];
     const DEFAULT_RECIPES = [
-      { id: "samoussas", title: "Samoussas chèvre-miel", category: "Entrée", servings: "4 pers.", time: "35 min", ingredients: ["Feuilles de brick", "Chèvre frais", "Miel"], steps: ["Mélanger chèvre et miel.", "Plier en triangles.", "Dorer au four."] },
-      { id: "sweet-potato-pie", title: "Sweet Potato Pie", category: "Dessert", servings: "6 pers.", time: "1h10", ingredients: ["Patates douces", "Pâte brisée", "Œufs", "Cannelle"], steps: ["Cuire et écraser les patates.", "Garnir le fond de tarte.", "Enfourner 45 min."] },
-      { id: "creamed-corn", title: "Creamed Corn", category: "Accompagnement", servings: "4 pers.", time: "20 min", ingredients: ["Maïs", "Crème", "Beurre"], steps: ["Faire revenir le maïs.", "Ajouter crème et assaisonner."] },
-      { id: "poulet-morilles", title: "Poulet morilles & noisettes", category: "Plat", servings: "4 pers.", time: "50 min", ingredients: ["Poulet", "Morilles", "Noisettes", "Crème"], steps: ["Saisir le poulet.", "Déglacer et ajouter morilles.", "Parsemer de noisettes."] },
-      { id: "cailles-roties", title: "Cailles rôties", category: "Plat", servings: "4 pers.", time: "40 min", ingredients: ["4 cailles", "Beurre", "Thym"], steps: ["Beurrer les cailles.", "Rôtir à 200 °C."] },
-      { id: "oeuf-cocotte", title: "Œuf cocotte", category: "Entrée", servings: "2 pers.", time: "18 min", ingredients: ["2 œufs", "Crème", "Herbes"], steps: ["Verser crème et œufs en ramequin.", "Cuire au bain-marie."] },
-      { id: "filet-comte", title: "Filet mignon au Comté", category: "Plat", servings: "4 pers.", time: "40 min", ingredients: ["Filet mignon", "Comté", "Crème"], steps: ["Dorer la viande.", "Napper de sauce au Comté."] },
-      { id: "muffins-chou-fleur", title: "Muffins chou-fleur", category: "Snack", servings: "6 muffins", time: "30 min", ingredients: ["Chou-fleur", "Œufs", "Farine", "Fromage"], steps: ["Cuire et mixer le chou-fleur.", "Mélanger et cuire en moules."] }
+      {
+        id: "samoussas",
+        title: "Samoussas chèvre-miel",
+        category: "Entrée",
+        servings: "4 pers. (12 samoussas)",
+        time: "35 min",
+        ingredients: [
+          "6 feuilles de brick",
+          "200 g de fromage de chèvre frais",
+          "2 c. à soupe de miel liquide",
+          "1 c. à soupe de cerneaux de noix concassés (optionnel)",
+          "1 branche de thym frais ou 1/2 c. à café d'herbes de Provence",
+          "20 g de beurre fondu (ou 2 c. à soupe d'huile d'olive)",
+          "Poivre du moulin"
+        ],
+        steps: [
+          "Préchauffer le four à 190 °C (chaleur tournante) et recouvrir une plaque de papier cuisson.",
+          "Dans un bol, écraser le chèvre frais à la fourchette avec le miel, le thym, le poivre et les noix concassées jusqu'à obtenir une farce homogène.",
+          "Couper chaque feuille de brick en deux pour obtenir 12 demi-cercles. Replier le bord arrondi vers le bord droit afin de former une longue bande.",
+          "Déposer 1 bonne cuillère à café de farce à l'extrémité d'une bande, puis plier en triangle en rabattant successivement de gauche à droite jusqu'au bout. Glisser la languette finale dans le pli pour fermer.",
+          "Disposer les samoussas sur la plaque et les badigeonner légèrement de beurre fondu ou d'huile d'olive au pinceau.",
+          "Enfourner 12 à 15 minutes jusqu'à ce qu'ils soient bien dorés et croustillants. Servir chaud ou tiède avec une salade verte."
+        ]
+      },
+      {
+        id: "sweet-potato-pie",
+        title: "Sweet Potato Pie",
+        category: "Dessert",
+        servings: "6 à 8 pers.",
+        time: "1h15",
+        ingredients: [
+          "1 pâte brisée (maison ou prête à dérouler)",
+          "500 g de patates douces (chair orange)",
+          "80 g de beurre doux mou",
+          "120 g de sucre roux (ou cassonade)",
+          "2 œufs entiers",
+          "12 cl de crème liquide entière (ou lait concentré non sucré)",
+          "1 c. à café d'extrait de vanille",
+          "1 c. à café de cannelle moulue",
+          "1/4 c. à café de noix de muscade râpée",
+          "1 pincée de sel"
+        ],
+        steps: [
+          "Éplucher les patates douces, les couper en gros cubes et les faire cuire 20 à 25 min dans l'eau bouillante (ou à la vapeur) jusqu'à ce qu'elles soient très tendres.",
+          "Préchauffer le four à 180 °C. Foncer un moule à tarte (22–24 cm) avec la pâte brisée et piquer le fond à la fourchette.",
+          "Égoutter soigneusement les patates douces et les écraser encore chaudes avec le beurre mou jusqu'à obtenir une purée lisse (ou mixer brièvement).",
+          "Ajouter le sucre roux, les œufs battus, la crème, la vanille, la cannelle, la muscade et la pincée de sel. Bien mélanger pour avoir un appareil homogène.",
+          "Verser la préparation sur le fond de tarte et lisser la surface à la spatule.",
+          "Enfourner 45 à 50 min : les bords doivent être pris et le centre très légèrement tremblotant (la lame d'un couteau ressort presque sèche).",
+          "Laisser refroidir complètement avant de découper pour que la garniture se tienne bien."
+        ]
+      },
+      {
+        id: "creamed-corn",
+        title: "Creamed Corn",
+        category: "Accompagnement",
+        servings: "4 pers.",
+        time: "20 min",
+        ingredients: [
+          "400 g de maïs doux en grains (en conserve égoutté ou surgelé)",
+          "30 g de beurre doux",
+          "1 c. à soupe de farine (ou maïzena)",
+          "20 cl de crème liquide entière (ou 15 cl de crème + 5 cl de lait)",
+          "1 c. à café de sucre (optionnel, selon la douceur du maïs)",
+          "1 pincée de noix de muscade",
+          "Sel fin et poivre noir du moulin",
+          "1 c. à soupe de ciboulette ciselée (pour le service)"
+        ],
+        steps: [
+          "Faire fondre le beurre à feu moyen dans une casserole ou une poêle à bords hauts.",
+          "Ajouter le maïs égoutté et le faire revenir 3 à 4 minutes sans coloration.",
+          "Saupoudrer de farine et mélanger vivement pendant 1 minute pour enrober les grains.",
+          "Verser progressivement la crème (et le lait si utilisé) tout en remuant pour éviter les grumeaux.",
+          "Ajouter le sucre, la muscade, le sel et le poivre. Baisser à feu doux et laisser mijoter 8 à 10 minutes en remuant souvent, jusqu'à ce que la sauce nappe bien la cuillère.",
+          "Rectifier l'assaisonnement et parsemer de ciboulette juste avant de servir chaud."
+        ]
+      },
+      {
+        id: "poulet-morilles",
+        title: "Poulet morilles & noisettes",
+        category: "Plat",
+        servings: "4 pers.",
+        time: "50 min",
+        ingredients: [
+          "4 filets ou hauts de cuisse de poulet",
+          "30 g de morilles séchées (ou 200 g fraîches)",
+          "40 g de noisettes entières décortiquées",
+          "1 échalote finement ciselée",
+          "25 cl de crème fraîche épaisse (ou liquide entière)",
+          "10 cl de vin blanc sec (ou bouillon de volaille)",
+          "25 g de beurre + 1 c. à soupe d'huile neutre",
+          "Sel fin et poivre du moulin"
+        ],
+        steps: [
+          "Si les morilles sont séchées, les réhydrater 20 min dans un bol d'eau tiède. Les égoutter, bien les rincer pour retirer le sable et filtrer l'eau de trempage (en réserver 5 cl).",
+          "Torréfier les noisettes 5 min à sec dans une poêle chaude, laisser tiédir puis les concasser grossièrement.",
+          "Dans une cocotte ou grande poêle, chauffer le beurre et l'huile. Faire dorer les morceaux de poulet salés et poivrés 4 à 5 min de chaque côté, puis réserver sur une assiette.",
+          "Dans la même poêle, faire suer l'échalote 2 min, ajouter les morilles et faire revenir 3 min.",
+          "Déglacer avec le vin blanc (et les 5 cl d'eau filtrée des morilles), laisser réduire de moitié à feu vif.",
+          "Verser la crème, remettre le poulet et son jus, couvrir et laisser mijoter 15 min à feu doux jusqu'à ce que le poulet soit cuit à cœur.",
+          "Rectifier l'assaisonnement et parsemer de noisettes concassées au moment de servir (délicieux avec du riz ou des tagliatelles)."
+        ]
+      },
+      {
+        id: "cailles-roties",
+        title: "Cailles rôties",
+        category: "Plat",
+        servings: "4 pers.",
+        time: "40 min",
+        ingredients: [
+          "4 cailles prêtes à cuire",
+          "40 g de beurre doux mou",
+          "2 branches de thym frais",
+          "2 gousses d'ail en chemise (non épluchées, légèrement écrasées)",
+          "10 cl de bouillon de volaille ou d'eau",
+          "1 c. à soupe d'huile d'olive",
+          "Sel fin et poivre du moulin"
+        ],
+        steps: [
+          "Sortir les cailles du réfrigérateur 15 min avant la cuisson et préchauffer le four à 200 °C.",
+          "Saler et poivrer l'intérieur et l'extérieur de chaque caille. Glisser un petit morceau de beurre et un brin de thym à l'intérieur si souhaité.",
+          "Déposer les cailles dans un plat à four avec les gousses d'ail en chemise. Les frotter avec le reste du beurre mou et un filet d'huile d'olive.",
+          "Verser le bouillon (ou l'eau) au fond du plat pour éviter que le jus ne brûle.",
+          "Enfourner 25 à 30 min en arrosant les cailles avec le jus de cuisson toutes les 10 minutes pour garder la chair bien moelleuse.",
+          "Vérifier la cuisson en piquant la cuisse : le jus doit ressortir clair. Laisser reposer 5 min hors du four sous une feuille d'aluminium avant de servir."
+        ]
+      },
+      {
+        id: "oeuf-cocotte",
+        title: "Œuf cocotte",
+        category: "Entrée",
+        servings: "2 pers.",
+        time: "18 min",
+        ingredients: [
+          "2 œufs extra-frais",
+          "4 c. à soupe de crème fraîche épaisse",
+          "1 noisette de beurre pour les ramequins",
+          "1 c. à soupe de ciboulette ou persil ciselé",
+          "Optionnel : 30 g de fromage râpé (Comté, emmental) ou dés de jambon",
+          "Sel fin et poivre du moulin",
+          "Pain grillé pour faire des mouillettes"
+        ],
+        steps: [
+          "Préchauffer le four à 180 °C et faire bouillir une casserole ou une bouilloire d'eau pour le bain-marie.",
+          "Beurrer l'intérieur de deux ramequins. Répartir 1 c. à soupe de crème au fond de chacun (et la garniture optionnelle si utilisée).",
+          "Casser délicatement 1 œuf par ramequin sans percer le jaune. Ajouter le reste de crème sur le pourtour du blanc.",
+          "Saler et poivrer légèrement (éviter de trop saler directement sur le jaune pour ne pas le tacher).",
+          "Placer les ramequins dans un plat à gratin et verser l'eau chaude autour jusqu'à mi-hauteur.",
+          "Enfourner 10 à 12 min : le blanc doit être tout juste pris et le jaune encore coulant. Parsemer d'herbes fraîches et servir aussitôt avec des mouillettes."
+        ]
+      },
+      {
+        id: "filet-comte",
+        title: "Filet mignon au Comté",
+        category: "Plat",
+        servings: "4 pers.",
+        time: "40 min",
+        ingredients: [
+          "1 filet mignon de porc (500 à 600 g)",
+          "120 g de Comté râpé",
+          "20 cl de crème liquide entière",
+          "1 échalote ciselée",
+          "10 cl de vin blanc sec (ou bouillon de volaille)",
+          "20 g de beurre + 1 c. à soupe d'huile",
+          "Sel fin et poivre noir"
+        ],
+        steps: [
+          "Couper le filet mignon en médaillons de 2 à 3 cm d'épaisseur (ou le garder entier si tu préfères une cuisson plus longue).",
+          "Dans une sauteuse, faire chauffer le beurre et l'huile à feu moyen-vif. Faire dorer les médaillons 3 min par face, saler, poivrer et réserver.",
+          "Baisser à feu doux, faire revenir l'échalote 2 min dans la même sauteuse, puis déglacer avec le vin blanc et laisser réduire de moitié.",
+          "Verser la crème liquide, porter à frémissement, puis ajouter le Comté râpé en remuant doucement jusqu'à ce qu'il fonde complètement.",
+          "Remettre les médaillons dans la sauce et laisser mijoter à feu très doux 8 à 10 min (ne pas faire bouillir fort pour éviter que le fromage ne se sépare).",
+          "Vérifier l'assaisonnement et servir bien chaud avec des pommes de terre vapeur ou des pâtes fraîches."
+        ]
+      },
+      {
+        id: "muffins-chou-fleur",
+        title: "Muffins chou-fleur",
+        category: "Snack",
+        servings: "6 muffins",
+        time: "35 min",
+        ingredients: [
+          "250 g de fleurettes de chou-fleur",
+          "2 œufs",
+          "100 g de farine de blé",
+          "1/2 sachet de levure chimique (environ 5 g)",
+          "60 g de fromage râpé (emmental, Comté ou parmesan)",
+          "5 cl de lait",
+          "3 c. à soupe d'huile d'olive",
+          "1 pincée de noix de muscade ou curry doux",
+          "Sel fin et poivre du moulin"
+        ],
+        steps: [
+          "Préchauffer le four à 180 °C et beurrer (ou chemiser) 6 moules à muffins.",
+          "Cuire les fleurettes de chou-fleur 10 à 12 min à la vapeur ou dans l'eau bouillante salée jusqu'à ce qu'elles soient tendres. Bien égoutter.",
+          "Écraser le chou-fleur à la fourchette (ou mixer grossièrement pour garder un peu de texture).",
+          "Dans un saladier, fouetter les œufs avec le lait et l'huile d'olive. Incorporer la farine, la levure, le sel, le poivre et la muscade (ou curry).",
+          "Ajouter le chou-fleur écrasé et les trois quarts du fromage râpé. Mélanger sans trop travailler la pâte.",
+          "Répartir la préparation dans les moules à muffins et parsemer le reste du fromage sur le dessus.",
+          "Enfourner 20 à 22 min jusqu'à ce que les muffins soient dorés et qu'une pointe de couteau ressorte sèche. Déguster tiède ou froid."
+        ]
+      }
     ];
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
@@ -131,8 +345,20 @@
       recipes: DEFAULT_RECIPES,
       checked: {}
     };
+    let editingId = null;
 
     const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function escapeAttr(str = "") {
+      return escapeHtml(str).replace(/"/g, "&quot;");
+    }
 
     function applyTheme() {
       const t = THEMES[state.themeIndex] || THEMES[0];
@@ -148,7 +374,7 @@
         const b = document.createElement("button");
         b.className = "nav-btn" + (r.id === state.activeId ? " active" : "");
         b.textContent = r.title;
-        b.onclick = () => { state.activeId = r.id; save(); render(); };
+        b.onclick = () => { editingId = null; state.activeId = r.id; save(); render(); };
         nav.appendChild(b);
       });
 
@@ -165,28 +391,111 @@
 
       const recipe = state.recipes.find((r) => r.id === state.activeId) || state.recipes[0];
       const main = document.getElementById("main");
-      if (!recipe) { main.innerHTML = "<div class='card'>Aucune recette.</div>"; return; }
+      if (!recipe) {
+        main.innerHTML = "<div class='card'>Aucune recette. Clique sur « + Nouvelle recette » pour en créer une.</div>";
+        return;
+      }
+
+      if (editingId === recipe.id) {
+        main.innerHTML = `
+          <div class="card">
+            <h2 style="margin:0 0 14px;">Modifier la recette</h2>
+            <div class="row" style="margin-bottom:12px;">
+              <div style="flex:2;min-width:200px;">
+                <label class="field-label" for="editTitle">Titre</label>
+                <input id="editTitle" class="field" value="${escapeAttr(recipe.title)}">
+              </div>
+              <div style="flex:1;min-width:140px;">
+                <label class="field-label" for="editCat">Catégorie</label>
+                <input id="editCat" class="field" value="${escapeAttr(recipe.category)}">
+              </div>
+            </div>
+            <div class="row" style="margin-bottom:12px;">
+              <div style="flex:1;min-width:140px;">
+                <label class="field-label" for="editServings">Portions</label>
+                <input id="editServings" class="field" value="${escapeAttr(recipe.servings)}">
+              </div>
+              <div style="flex:1;min-width:140px;">
+                <label class="field-label" for="editTime">Temps</label>
+                <input id="editTime" class="field" value="${escapeAttr(recipe.time)}">
+              </div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label class="field-label" for="editIngredients">Ingrédients (1 par ligne)</label>
+              <textarea id="editIngredients" class="textarea" rows="6">${escapeHtml(recipe.ingredients.join("\n"))}</textarea>
+            </div>
+            <div style="margin-bottom:16px;">
+              <label class="field-label" for="editSteps">Étapes détaillées (1 par ligne)</label>
+              <textarea id="editSteps" class="textarea" rows="8">${escapeHtml(recipe.steps.join("\n"))}</textarea>
+            </div>
+            <div class="row">
+              <button class="btn btn-primary" id="saveEditBtn">Enregistrer</button>
+              <button class="btn" id="cancelEditBtn">Annuler</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("cancelEditBtn").onclick = () => {
+          editingId = null;
+          render();
+        };
+        document.getElementById("saveEditBtn").onclick = () => {
+          recipe.title = document.getElementById("editTitle").value.trim() || recipe.title;
+          recipe.category = document.getElementById("editCat").value.trim() || "Maison";
+          recipe.servings = document.getElementById("editServings").value.trim() || "4 pers.";
+          recipe.time = document.getElementById("editTime").value.trim() || "30 min";
+          recipe.ingredients = document.getElementById("editIngredients").value
+            .split("\n").map((s) => s.trim()).filter(Boolean);
+          recipe.steps = document.getElementById("editSteps").value
+            .split("\n").map((s) => s.trim()).filter(Boolean);
+          editingId = null;
+          save();
+          render();
+        };
+        return;
+      }
 
       const ingHtml = recipe.ingredients.map((ing, idx) => {
         const key = `${recipe.id}-ing-${idx}`;
         const checked = !!state.checked[key];
-        return `<label class="item"><input type="checkbox" ${checked ? "checked" : ""} data-key="${key}"><span class="${checked ? "done" : ""}">${ing}</span></label>`;
+        return `<label class="item"><input type="checkbox" ${checked ? "checked" : ""} data-key="${escapeAttr(key)}"><span class="${checked ? "done" : ""}">${escapeHtml(ing)}</span></label>`;
       }).join("");
 
       const stepsHtml = recipe.steps.map((st, idx) => {
         const key = `${recipe.id}-st-${idx}`;
         const checked = !!state.checked[key];
-        return `<label class="item"><input type="checkbox" ${checked ? "checked" : ""} data-key="${key}"><span class="${checked ? "done" : ""}">${idx + 1}. ${st}</span></label>`;
+        return `<label class="item"><input type="checkbox" ${checked ? "checked" : ""} data-key="${escapeAttr(key)}"><span class="${checked ? "done" : ""}">${idx + 1}. ${escapeHtml(st)}</span></label>`;
       }).join("");
 
       main.innerHTML = `
         <div class="card">
-          <div style="font-size:12px;font-weight:700;color:var(--accent);">${recipe.category} · ${recipe.servings} · ${recipe.time}</div>
-          <h2 style="margin:6px 0 0;">${recipe.title}</h2>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--accent);">${escapeHtml(recipe.category)} · ${escapeHtml(recipe.servings)} · ${escapeHtml(recipe.time)}</div>
+              <h2 style="margin:6px 0 0;">${escapeHtml(recipe.title)}</h2>
+            </div>
+            <div class="row">
+              <button class="btn" id="editRecipeBtn">Modifier</button>
+              <button class="btn" id="deleteRecipeBtn">Supprimer</button>
+            </div>
+          </div>
         </div>
-        <div class="card"><h3>Ingrédients</h3>${ingHtml}</div>
-        <div class="card"><h3>Étapes</h3>${stepsHtml}</div>
+        <div class="card"><h3>Ingrédients</h3>${ingHtml || "<p>Aucun ingrédient.</p>"}</div>
+        <div class="card"><h3>Étapes</h3>${stepsHtml || "<p>Aucune étape.</p>"}</div>
       `;
+
+      document.getElementById("editRecipeBtn").onclick = () => {
+        editingId = recipe.id;
+        render();
+      };
+      document.getElementById("deleteRecipeBtn").onclick = () => {
+        if (!confirm(`Supprimer « ${recipe.title} » ?`)) return;
+        state.recipes = state.recipes.filter((r) => r.id !== recipe.id);
+        state.activeId = state.recipes[0]?.id || null;
+        editingId = null;
+        save();
+        render();
+      };
 
       main.querySelectorAll("input[type=checkbox]").forEach((cb) => {
         cb.onchange = () => { state.checked[cb.dataset.key] = cb.checked; save(); render(); };
@@ -197,8 +506,17 @@
       const title = prompt("Nom de la recette ?");
       if (!title) return;
       const id = "custom-" + Date.now();
-      state.recipes.push({ id, title, category: "Maison", servings: "4 pers.", time: "30 min", ingredients: ["Ingrédient 1"], steps: ["Étape 1"] });
+      state.recipes.push({
+        id,
+        title: title.trim(),
+        category: "Maison",
+        servings: "4 pers.",
+        time: "30 min",
+        ingredients: ["Ingrédient 1"],
+        steps: ["Étape 1"]
+      });
       state.activeId = id;
+      editingId = id;
       save();
       render();
     };
@@ -219,7 +537,15 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          state = JSON.parse(reader.result);
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.recipes)) throw new Error("Format invalide");
+          state = {
+            themeIndex: Number.isInteger(parsed.themeIndex) ? parsed.themeIndex : 0,
+            activeId: parsed.activeId || parsed.recipes[0]?.id || null,
+            recipes: parsed.recipes,
+            checked: parsed.checked && typeof parsed.checked === "object" ? parsed.checked : {}
+          };
+          editingId = null;
           save();
           render();
         } catch { alert("Fichier JSON invalide."); }
