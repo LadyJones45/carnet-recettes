@@ -1,9 +1,9 @@
-const CACHE_NAME = "carnet-recettes-v6";
+const CACHE_NAME = "carnet-recettes-v8";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icon-maskable-512.png"
+  "./icon.svg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -28,6 +28,7 @@ self.addEventListener("fetch", (event) => {
     caches.match(event.request).then((cached) => cached || fetch(event.request))
   );
 });
+
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") {
     self.skipWaiting();
