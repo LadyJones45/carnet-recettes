@@ -213,11 +213,14 @@
         <div class="theme-caption" id="themeCaption"></div>
       </div>
 
-      <div class="row">
+            <div class="row">
         <button class="btn" id="exportBtn">Export JSON</button>
         <button class="btn" id="importBtn">Import JSON</button>
         <input type="file" id="fileInput" accept=".json" hidden />
       </div>
+
+      <button class="btn" id="checkUpdateBtn" type="button">Vérifier les mises à jour</button>
+      <div class="theme-caption" id="updateStatus"></div>
     </aside>
 
     <main class="main" id="main"></main>
@@ -338,6 +341,28 @@
         "Disposer les samoussas sur la plaque.",
         "Enfourner 15 minutes jusqu'à ce qu'ils soient bien dorés et croustillants."
         ]
+},
+    {
+      "id": "filet-comte",
+      "title": "Filet mignon « pané » minute au jaune d'œuf",
+      "category": "Plat",
+      "servings": "4 pers.",
+      "time": "40 min",
+      "ingredients": [
+        "1 filet mignon de porc",
+        "200 g de Comté (râpé très finement)",
+        "1 jaune d'œuf",
+        "Huile d'olive",
+        "Sel, poivre"
+      ],
+      "steps": [
+        "Préparer la viande et l'enrobage : séchez le filet mignon avec du papier absorbant, salez et poivrez. Battez légèrement le jaune d'œuf avec une goutte d'eau ou d'huile d'olive si besoin pour qu'il soit facile à étaler. Étalez le Comté râpé fin dans une grande assiette creuse ou sur une plaque.",
+        "Enrober : badigeonnez le filet mignon de jaune d'œuf, puis roulez-le dans le Comté en appuyant doucement pour faire adhérer. Pour une croûte plus épaisse, refaites un passage rapide au jaune d'œuf puis au fromage (en gardant une petite poignée de côté pour le service).",
+        "Cuire à la poêle : faites chauffer un filet d'huile d'olive dans une poêle antiadhésive à feu doux-moyen (pas trop fort, sinon le fromage brûle avant que l'intérieur soit cuit). Posez la viande et faites dorer 2 à 3 minutes par face en la tournant délicatement.",
+        "Finir la cuisson au cœur : baissez le feu si la croûte colore déjà bien et poursuivez 10 à 15 minutes en retournant régulièrement (ou couvrez 5-8 minutes si le filet est épais, puis découvrez 2 minutes pour garder du croustillant).",
+        "Repos et dressage : laissez reposer 5 minutes sur une planche, tranchez en médaillons épais et parsemez du reste de Comté avec un tour de poivre.",
+        "Astuce : si la croûte a déjà la couleur idéale mais que le centre est encore un peu juste, glissez la poêle (si compatible four) ou le plat 5 à 8 minutes à 180 °C plutôt que de forcer sur le feu."
+      ]
       },
       {
         id: "sweet-potato-pie",
@@ -464,30 +489,6 @@
           "Saler et poivrer légèrement (éviter de trop saler directement sur le jaune pour ne pas le tacher).",
           "Placer les ramequins dans un plat à gratin et verser l'eau chaude autour jusqu'à mi-hauteur.",
           "Enfourner 10 à 12 min : le blanc doit être tout juste pris et le jaune encore coulant. Parsemer d'herbes fraîches et servir aussitôt avec des mouillettes."
-        ]
-      },
-      {
-        id: "filet-comte",
-        title: "Filet mignon au Comté",
-        category: "Plat",
-        servings: "4 pers.",
-        time: "40 min",
-        ingredients: [
-          "1 filet mignon de porc (500 à 600 g)",
-          "120 g de Comté râpé",
-          "20 cl de crème liquide entière",
-          "1 échalote ciselée",
-          "10 cl de vin blanc sec (ou bouillon de volaille)",
-          "20 g de beurre + 1 c. à soupe d'huile",
-          "Sel fin et poivre noir"
-        ],
-        steps: [
-          "Couper le filet mignon en médaillons de 2 à 3 cm d'épaisseur (ou le garder entier si tu préfères une cuisson plus longue).",
-          "Dans une sauteuse, faire chauffer le beurre et l'huile à feu moyen-vif. Faire dorer les médaillons 3 min par face, saler, poivrer et réserver.",
-          "Baisser à feu doux, faire revenir l'échalote 2 min dans la même sauteuse, puis déglacer avec le vin blanc et laisser réduire de moitié.",
-          "Verser la crème liquide, porter à frémissement, puis ajouter le Comté râpé en remuant doucement jusqu'à ce qu'il fonde complètement.",
-          "Remettre les médaillons dans la sauce et laisser mijoter à feu très doux 8 à 10 min (ne pas faire bouillir fort pour éviter que le fromage ne se sépare).",
-          "Vérifier l'assaisonnement et servir bien chaud avec des pommes de terre vapeur ou des pâtes fraîches."
         ]
       },
       {
