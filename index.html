@@ -799,9 +799,10 @@
           if (swRegistration.waiting) {
             setUpdateStatus("Mise à jour prête — appuie sur Vérifier.");
           }
-        } catch {
-          setUpdateStatus("Service Worker indisponible.");
-        }
+        } catch (err) {
+  const msg = err && err.message ? err.message : "erreur réseau";
+  setUpdateStatus(navigator.onLine ? `Échec vérif. (${msg})` : "Vérification impossible hors ligne.");
+}
       });
     }
 
