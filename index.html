@@ -778,11 +778,75 @@
       deferredPrompt = null;
     });
 
+        let swRegistration = null;
+    let refreshing = false;
+
+    function setUpdateStatus(msg) {
+      const el = document.getElementById("updateStatus");
+      if (el) el.textContent = msg;
+    }
+
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
+
+      window.addEventListener("load", async () => {
+        try {
+          swRegistration = await navigator.serviceWorker.register("./sw.js");
+          if (swRegistration.waiting) {
+            setUpdateStatus("Mise à jour prête — appuie sur Vérifier.");
+          }
+        } catch {
+          setUpdateStatus("Service Worker indisponible.");
+        }
       });
     }
+
+    document.getElementById("checkUpdateBtn").onclick = async () => {
+      const btn = document.getElementById("checkUpdateBtn");
+      if (!("serviceWorker" in navigator)) {
+        setUpdateStatus("Non supporté sur ce navigateur.");
+        return;
+      }
+
+      btn.disabled = true;
+      setUpdateStatus("Recherche en cours...");
+
+      try {
+        const reg = swRegistration || (await navigator.serviceWorker.getRegistration("./"));
+        if (!reg) {
+          setUpdateStatus("Aucune installation SW détectée.");
+          return;
+        }
+
+        if (reg.waiting) {
+          reg.waiting.postMessage({ type: "SKIP_WAITING" });
+          setUpdateStatus("Application de la mise à jour...");
+          return;
+        }
+
+        await reg.update();
+
+        const worker = reg.installing || reg.waiting;
+        if (worker) {
+          worker.addEventListener("statechange", () => {
+            if (worker.state === "installed" && navigator.serviceWorker.controller) {
+              setUpdateStatus("Nouvelle version téléchargée, rechargement...");
+              window.location.reload();
+            }
+          });
+        } else {
+          setUpdateStatus("Déjà à jour.");
+        }
+      } catch {
+        setUpdateStatus("Vérification impossible hors ligne.");
+      } finally {
+        btn.disabled = false;
+      }
+    };
 
     render();
   </script>
